@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizMaster Pro - Java Technologies Quiz</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>QuizMaster Pro</h1>
+            <p class="tagline">Test Your Java Technologies Knowledge - Complete 410 Questions</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="sidebar">
+                <h2>Quiz Modules</h2>
+                <ul class="module-list">
+                    <li class="module-item active" data-module="jdbc">JDBC (1-60)</li>
+                    <li class="module-item" data-module="servlets">Servlets API (61-130)</li>
+                    <li class="module-item" data-module="jsp">JSP (131-200)</li>
+                    <li class="module-item" data-module="gui">GUI - Swing (201-270)</li>
+                    <li class="module-item" data-module="hibernate">Hibernate (271-340)</li>
+                    <li class="module-item" data-module="spring">Spring Framework (341-410)</li>
+                </ul>
+                
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress" id="progress-bar"></div>
+                    </div>
+                    <div class="progress-text" id="progress-text">0/60 Complete</div>
+                </div>
+                
+                <div class="quiz-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Questions:</span>
+                        <span class="stat-value" id="total-questions">60</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Answered:</span>
+                        <span class="stat-value" id="answered-questions">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Score:</span>
+                        <span class="stat-value" id="current-score">0%</span>
+                    </div>
+                </div>
+                
+                <button class="btn btn-warning" id="reset-btn">Reset Quiz</button>
+                <button class="btn btn-info" id="review-btn">Review Answers</button>
+            </div>
+            
+            <div class="quiz-section">
+                <div class="module-header">
+                    <h2 class="section-title" id="module-title">Java Database Connectivity (JDBC)</h2>
+                    <div class="question-counter" id="question-counter">Question 1 of 60</div>
+                </div>
+                
+                <div class="question-container">
+                    <div class="question-text" id="question-text">
+                        Loading question...
+                    </div>
+                    
+                    <div class="options-container" id="options-container">
+                        <!-- Options will be loaded dynamically -->
+                    </div>
+                </div>
+                
+                <div class="navigation">
+                    <button class="btn btn-primary" id="prev-btn">Previous</button>
+                    <button class="btn btn-success" id="next-btn">Next Question</button>
+                    <button class="btn btn-warning" id="submit-btn">Submit Answer</button>
+                    <button class="btn btn-danger" id="finish-btn">Finish Quiz</button>
+                </div>
+                
+                <div class="score-container" id="score-container">
+                    <h2>Quiz Results</h2>
+                    <div class="score-value" id="score-value">0%</div>
+                    <div class="score-message" id="score-message">Keep practicing to improve your score!</div>
+                    <div class="score-details" id="score-details">
+                        Correct: <span id="correct-answers">0</span> | 
+                        Wrong: <span id="wrong-answers">0</span> | 
+                        Unanswered: <span id="unanswered-questions">0</span>
+                    </div>
+                    <button class="btn btn-primary" id="retry-btn">Try Again</button>
+                </div>
+                
+                <div class="certificate-offer" id="certificate-offer">
+                    <h3>🎉 Congratulations!</h3>
+                    <p>You've scored over 50%! You're eligible for a certificate of completion.</p>
+                    <p>Contact us to claim your certificate.</p>
+                </div>
+
+                <div class="review-panel" id="review-panel">
+                    <h3>Answer Review</h3>
+                    <div class="review-questions" id="review-questions">
+                        <!-- Review content will be loaded here -->
+                    </div>
+                    <button class="btn btn-primary" id="close-review">Close Review</button>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p class="footer-text">Created by <span class="creator-name">Pavan Chauhan</span></p>
+        </footer>
+    </div>
+
+    <!-- Load all question modules -->
+    <script src="questions/jdbc-questions.js"></script>
+<script src="questions/servlets-questions.js"></script>
+<script src="questions/jsp-questions.js"></script>
+<script src="questions/gui-questions.js"></script>
+<script src="questions/hibernate-questions.js"></script>
+<script src="questions/spring-questions.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
